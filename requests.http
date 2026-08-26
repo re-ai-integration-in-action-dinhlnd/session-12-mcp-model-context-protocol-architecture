@@ -1,0 +1,56 @@
+### ===================================================================
+### SESSION 12: KIẾN TRÚC MCP (MODEL CONTEXT PROTOCOL) DEMO REQUESTS
+### ===================================================================
+
+### 1. Kiểm tra thông tin Môi trường AI & Trạng thái MCP Client/Server
+GET http://localhost:8080/api/v1/agent/info
+
+###
+
+### 2. Liệt kê danh sách tất cả MCP Resources có sẵn trên MCP Server (Lesson 01 & 02)
+GET http://localhost:8080/api/v1/mcp/resources
+
+###
+
+### 3. Đọc dữ liệu từ MCP Resource: sales://reports/daily-sales (Lesson 02)
+GET http://localhost:8080/api/v1/mcp/resources/read?uri=sales://reports/daily-sales
+
+###
+
+### 4. Đọc dữ liệu từ MCP Resource: db://customers/summary (Lesson 02)
+GET http://localhost:8080/api/v1/mcp/resources/read?uri=db://customers/summary
+
+###
+
+### 5. Đọc dữ liệu từ MCP Resource: system://config/internal (Lesson 02)
+GET http://localhost:8080/api/v1/mcp/resources/read?uri=system://config/internal
+
+###
+
+### 6. Chạy thử MCP Tool: calculateSalesMetrics (Lesson 04)
+POST http://localhost:8080/api/v1/mcp/tools/calculate?totalRevenue=450000000&totalOrders=1250&electronicsRevenue=210000000
+
+###
+
+### 7. Chạy thử MCP Tool: exportMarkdownReport (Lesson 04)
+POST http://localhost:8080/api/v1/mcp/tools/export-report
+Content-Type: application/json
+
+{
+  "title": "Báo Cáo Phân Tích Thử Nghiệm MCP Tool",
+  "content": "### Doanh thu đạt mốc ấn tượng\n- Ngành hàng điện tử đóng góp chính.\n- Cần đẩy mạnh chiến dịch khuyến mãi cho khách hàng VIP.",
+  "filename": "manual_test_report.md"
+}
+
+###
+
+### 8. Kích hoạt quy trình AI Data Analyst Agent hoàn chỉnh (Lesson 04)
+### AI Agent sẽ: Đọc MCP Resource -> Phân tích ngữ cảnh -> Gọi MCP Tool tính toán & xuất file Markdown
+POST http://localhost:8080/api/v1/agent/analyze-and-report
+Content-Type: application/json
+
+{
+  "prompt": "Hãy phân tích chi tiết doanh số bán hàng hôm nay, đánh giá sự đóng góp của ngành hàng Điện tử so với KPI và xuất file báo cáo Markdown.",
+  "reportTitle": "Báo Cáo Phân Tích Doanh Số Kèm Đánh Giá KPI",
+  "outputFilename": "daily_sales_kpi_analysis.md"
+}

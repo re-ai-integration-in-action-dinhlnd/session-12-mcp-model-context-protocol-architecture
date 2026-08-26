@@ -1,0 +1,23 @@
+# ===================================================================
+# PROFILE CLOUD: Sử dụng OpenAI / OpenRouter Gateway
+# ===================================================================
+spring:
+  ai:
+    ollama:
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+    openai:
+      base-url: https://openrouter.ai/api
+      api-key: ${AI_API_KEY}
+      chat:
+        enabled: true
+        options:
+          model: openrouter/free
+          temperature: 0.3
+          max-tokens: 2000
+      # Thêm phần cấu hình connection / custom headers nếu Spring AI hỗ trợ, hoặc đảm bảo API Key hợp lệ
+
+app:
+  environment-name: "CLOUD (OpenAI / OpenRouter Gateway - openrouter/free)"

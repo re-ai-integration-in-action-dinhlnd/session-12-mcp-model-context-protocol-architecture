@@ -1,0 +1,56 @@
+spring:
+  mvc:
+    async:
+      request-timeout: 300000 # 5 minutes timeout cho SSE
+  application:
+    name: session-12-mcp-architecture-demo
+  profiles:
+    active: local
+
+  # Cấu hình CSDL H2 In-Memory
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;NON_KEYWORDS=KEY,VALUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+
+  ai:
+    openai:
+      # API Key mặc định cho OpenAI/OpenRouter
+      api-key: ${AI_API_KEY}
+      base-url: https://openrouter.ai/api/v1
+      chat:
+        options:
+          model: meta-llama/llama-3.1-8b-instruct:free
+          maxTokens: 2000
+          temperature: 0.3
+      embedding:
+        enabled: false
+    ollama:
+      embedding:
+        enabled: false
+
+    # Cấu hình MCP Server
+    mcp:
+      server:
+        enabled: true
+        name: mcp-demo-server
+        version: 1.0.0
+
+# Cấu hình cổng cho ứng dụng Web Demo
+server:
+  port: 8080
+
+# Log chi tiết để quan sát tiến trình bắt tay MCP Client/Server và Stdio communication
+logging:
+  level:
+    com.example.mcpdemo: DEBUG
+    org.springframework.ai.mcp: DEBUG
+    org.springframework.web: DEBUG

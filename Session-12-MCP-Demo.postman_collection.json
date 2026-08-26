@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "Session 12: MCP Architecture Demo",
+    "description": "Postman Collection tương ứng với các request trong file `requests.http` cho dự án MCP Demo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Kiểm tra thông tin Môi trường AI & Trạng thái MCP",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/agent/info",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "agent",
+            "info"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Liệt kê danh sách tất cả MCP Resources có sẵn trên MCP Server",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/resources",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "resources"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Đọc dữ liệu từ MCP Resource: sales://reports/daily-sales",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/resources/read?uri=sales://reports/daily-sales",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "resources",
+            "read"
+          ],
+          "query": [
+            {
+              "key": "uri",
+              "value": "sales://reports/daily-sales"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Đọc dữ liệu từ MCP Resource: db://customers/summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/resources/read?uri=db://customers/summary",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "resources",
+            "read"
+          ],
+          "query": [
+            {
+              "key": "uri",
+              "value": "db://customers/summary"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Đọc dữ liệu từ MCP Resource: system://config/internal",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/resources/read?uri=system://config/internal",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "resources",
+            "read"
+          ],
+          "query": [
+            {
+              "key": "uri",
+              "value": "system://config/internal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Chạy thử MCP Tool: calculateSalesMetrics",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/tools/calculate?totalRevenue=450000000&totalOrders=1250&electronicsRevenue=210000000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "tools",
+            "calculate"
+          ],
+          "query": [
+            {
+              "key": "totalRevenue",
+              "value": "450000000"
+            },
+            {
+              "key": "totalOrders",
+              "value": "1250"
+            },
+            {
+              "key": "electronicsRevenue",
+              "value": "210000000"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Chạy thử MCP Tool: exportMarkdownReport",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Báo Cáo Phân Tích Thử Nghiệm MCP Tool\",\n  \"content\": \"### Doanh thu đạt mốc ấn tượng\\n- Ngành hàng điện tử đóng góp chính.\\n- Cần đẩy mạnh chiến dịch khuyến mãi cho khách hàng VIP.\",\n  \"filename\": \"manual_test_report.md\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/mcp/tools/export-report",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "mcp",
+            "tools",
+            "export-report"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Kích hoạt quy trình AI Data Analyst Agent hoàn chỉnh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Hãy phân tích chi tiết doanh số bán hàng hôm nay, đánh giá sự đóng góp của ngành hàng Điện tử so với KPI và xuất file báo cáo Markdown.\",\n  \"reportTitle\": \"Báo Cáo Phân Tích Doanh Số Kèm Đánh Giá KPI\",\n  \"outputFilename\": \"daily_sales_kpi_analysis.md\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/agent/analyze-and-report",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "agent",
+            "analyze-and-report"
+          ]
+        }
+      }
+    }
+  ]
+}
